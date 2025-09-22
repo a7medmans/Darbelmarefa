@@ -1,0 +1,654 @@
+﻿@model Darbelmarefa.ViewModels.RequestViewModel
+@{
+    ViewData["Title"] = "Darbelmarefa - الرئيسية درب المعرفة";
+}
+
+<!-- إضافة Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+<!-- إضافة Owl Carousel CSS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
+
+<!-- إضافة Font Awesome للأيقونات -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<style>
+    .card {
+        background: linear-gradient(135deg, #FFFFFF 0%, #F8F9FA 100%);
+    }
+
+    .nav-tabs {
+        flex-direction: row-reverse;
+        padding: 10px 20px;
+    }
+
+        .nav-tabs .nav-link {
+            font-size: 1.2rem;
+            color: #333333;
+            font-weight: bold;
+        }
+
+            .nav-tabs .nav-link.active {
+                color: #333333;
+                background-color: #cc5910;
+                border-color: #dee2e6 #dee2e6 #fff;
+            }
+
+                 .title-section {
+                    text-align: right;
+                    font-size: 2rem;
+                    font-weight: bold;
+                    color: #cc5910;
+                    margin-bottom: 10px;
+                }
+</style>
+
+<div class="text-center mb-4" style="padding: 10px;">
+    <h1 style="font-size: 2.2rem; font-weight: bold; color: #cc5910;">هلا بكم في درب المعرفة </h1>
+    <p class="lead" style="font-size: 1.6rem; color: #692900; padding: 10px; ">
+        منصة درب المعرفة الرائدة في توفير معلمين ومعلمات متميزين للتدريس الحضوري. تم تصميمها بعناية لتقديم تجربة تعليمية فريدة في بيوت الطلاب والطالبات، حيث يساهم نخبة من المعلمين في تحقيق التميز العلمي بطرق مبتكرة وفاعلة.
+    </p>
+</div>
+
+@* <section class="py-5" style="background: linear-gradient(135deg, #f0f4f8 0%, #ffffff 100%); border-bottom: 2px solid #cc5910; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);">
+    <div class="container">
+        <div id="carouselExample" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000" style="border-radius: 15px; overflow: hidden;">
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <div class="card h-100" style="border: 2px solid #499876; box-shadow: 0 4px 8px rgba(73, 152, 118, 0.2);">
+                        <div class="card-body p-4 d-flex flex-column justify-content-center text-center" style="background-color: #f8f9fa;">
+                            <h4 class="card-title" style="color: #cc5910; font-size: 2.2rem; font-weight: bold; text-shadow: 1px 1px 3px rgba(204, 89, 16, 0.3);">المعلمون المحترفون</h4>
+                            <p class="card-text lead" style="color: #692900; font-size: 1.8rem;">معلمون مؤهلون يقدمون دروسًا مخصصة لكل طالب.</p>
+                        </div>
+                        <img src="@Url.Content("~/images/teacher.jpg")" class="card-img-bottom d-block w-100" style="object-fit: cover; max-height: 400px; border-radius: 0 0 10px 10px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);" alt="معلم" onerror="this.src='https://via.placeholder.com/400x300?text=صورة+غير+متاحة';">
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="card h-100" style="border: 2px solid #499876; box-shadow: 0 4px 8px rgba(73, 152, 118, 0.2);">
+                        <div class="card-body p-4 d-flex flex-column justify-content-center text-center" style="background-color: #f8f9fa;">
+                            <h4 class="card-title" style="color: #cc5910; font-size: 2.2rem; font-weight: bold; text-shadow: 1px 1px 3px rgba(204, 89, 16, 0.3);">الطلاب الناجحون</h4>
+                            <p class="card-text lead" style="color: #692900; font-size: 1.8rem;">طلابنا يحققون نتائج ممتازة بفضل الدروس الخصوصية.</p>
+                        </div>
+                        <img src="@Url.Content("~/images/student.jpg")" class="card-img-bottom d-block w-100" style="object-fit: cover; max-height: 400px; border-radius: 0 0 10px 10px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);" alt="طالب" onerror="this.src='https://via.placeholder.com/400x300?text=صورة+غير+متاحة';">
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="card h-100" style="border: 2px solid #499876; box-shadow: 0 4px 8px rgba(73, 152, 118, 0.2);">
+                        <div class="card-body p-4 d-flex flex-column justify-content-center text-center" style="background-color: #f8f9fa;">
+                            <h4 class="card-title" style="color: #cc5910; font-size: 2.2rem; font-weight: bold; text-shadow: 1px 1px 3px rgba(204, 89, 16, 0.3);">جوائز ومكافأت</h4>
+                            <p class="card-text lead" style="color: #692900; font-size: 1.8rem;">مكافأت و تحفيز مستمر للطلاب المتميزين.</p>
+                        </div>
+                        <img src="@Url.Content("~/images/certificate.jpg")" class="card-img-bottom d-block w-100" style="object-fit: cover; max-height: 400px; border-radius: 0 0 10px 10px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);" alt="شهادة تقدير" onerror="this.src='https://via.placeholder.com/400x300?text=صورة+غير+متاحة';">
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="card h-100" style="border: 2px solid #499876; box-shadow: 0 4px 8px rgba(73, 152, 118, 0.2);">
+                        <div class="card-body p-4 d-flex flex-column justify-content-center text-center" style="background-color: #f8f9fa;">
+                            <h4 class="card-title" style="color: #cc5910; font-size: 2.2rem; font-weight: bold; text-shadow: 1px 1px 3px rgba(204, 89, 16, 0.3);">أعلى الدرجات</h4>
+                            <p class="card-text lead" style="color: #692900; font-size: 1.8rem;">تحسن ملحوظ في درجات الطلاب بعد الدروس.</p>
+                        </div>
+                        <img src="@Url.Content("~/images/grades.jpg")" class="card-img-bottom d-block w-100" style="object-fit: cover; max-height: 400px; border-radius: 0 0 10px 10px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);" alt="درجات طلاب" onerror="this.src='https://via.placeholder.com/400x300?text=صورة+غير+متاحة';">
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="card h-100" style="border: 2px solid #499876; box-shadow: 0 4px 8px rgba(73, 152, 118, 0.2);">
+                        <div class="card-body p-4 d-flex flex-column justify-content-center text-center" style="background-color: #f8f9fa;">
+                            <h4 class="card-title" style="color: #cc5910; font-size: 2.2rem; font-weight: bold; text-shadow: 1px 1px 3px rgba(204, 89, 16, 0.3);">خدمة متميزة</h4>
+                            <p class="card-text lead" style="color: #692900; font-size: 1.8rem;">خدمة تعليمية متكاملة تلبي جميع الاحتياجات.</p>
+                        </div>
+                        <img src="@Url.Content("~/images/service.jpg")" class="card-img-bottom d-block w-100" style="object-fit: cover; max-height: 400px; border-radius: 0 0 10px 10px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);" alt="خدمة متميزة" onerror="this.src='https://via.placeholder.com/400x300?text=صورة+غير+متاحة';">
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+    </div>
+</section> 
+ *@
+<input type="hidden" id="whatsappNumber" value="@ViewBag.WhatsAppNumber" />
+
+<div class="title-section">اختر المرحلة المناسبة</div>
+<ul class="nav nav-tabs" id="stagesTabs" role="tablist">
+    @foreach (var stage in Model.Stages)
+    {
+        <li class="nav-item" role="presentation" style="direction: rtl";> 
+            <button class="nav-link" id="stage-@stage.Id-tab" data-bs-toggle="tab" data-bs-target="#stage-@stage.Id" type="button" role="tab" aria-controls="stage-@stage.Id" aria-selected="false" data-stage-id="@stage.Id">
+                @if (stage.Name.Contains("ابتدائي"))
+                {
+                    <i class="fas fa-school"></i>
+                }
+                else if (stage.Name.Contains("متوسط"))
+                {
+                    <i class="fas fa-book"></i>
+                }
+                else if (stage.Name.Contains("ثانوي"))
+                {
+                    <i class="fas fa-graduation-cap"></i>
+                }
+                else if (stage.Name.Contains("جامعة"))
+                {
+                    <i class="fas fa-landmark"></i>
+                }
+                else if (stage.Name.Contains("دولي"))
+                {
+                    <i class="fas fa-globe"></i>
+                }
+                else if (stage.Name.Contains("قياس"))
+                {
+                    <i class="fa-solid fa-layer-group"></i>
+                }
+                else if (stage.Name.Contains("تطوير مهارات"))
+                {
+                    <i class="fas fa-trophy"></i>
+                }
+                @stage.Name
+            </button>
+        </li>
+    }
+</ul>
+
+<div class="tab-content" id="stagesTabContent">
+    @foreach (var stage in Model.Stages)
+    {
+        <div class="tab-pane fade" id="stage-@stage.Id" role="tabpanel" aria-labelledby="stage-@stage.Id-tab">
+            <div class="row mt-4" id="subjectsRow-@stage.Id">
+                <!-- سيتم ملؤها ديناميكيًا -->
+            </div>
+        </div>
+    }
+</div>
+
+<!-- Section 1: Features -->
+<section class="py-5" style="background-color: #f8f9fa;">
+    <div class="container">
+        <h2 class="text-center mb-4">لماذا تختار Darbelmarefa؟</h2>
+        <p class="text-center mb-5">استمتع بتجربة تعليمية متميزة مع أفضل المعلمين والدروس المصممة خصيصًا لاحتياجاتك.</p>
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 text-center border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <i class="fas fa-dollar-sign fa-3x mb-3" style="color: #007bff;"></i>
+                        <h5 class="card-title">السعر</h5>
+                        <p class="card-text">باقات بأسعار مناسبة للجميع.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 text-center border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <i class="fas fa-users-cog fa-3x mb-3" style="color: #28a745;"></i>
+                        <h5 class="card-title">الإشراف</h5>
+                        <p class="card-text">فريق إشرافي وأكاديمي لتقييم مستوى تقديم الخدمات.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 text-center border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <i class="fas fa-clock fa-3x mb-3" style="color: #dc3545;"></i>
+                        <h5 class="card-title">الوقت</h5>
+                        <p class="card-text">مرونة في اختيار وقت الحصص وتغيير المعلم.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 text-center border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <i class="fas fa-chalkboard-teacher fa-3x mb-3" style="color: #17a2b8;"></i>
+                        <h5 class="card-title">التدريس</h5>
+                        <p class="card-text">شرح الدروس والمساعدة في حل الواجبات.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 text-center border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <i class="fas fa-home fa-3x mb-3" style="color: #ffc107;"></i>
+                        <h5 class="card-title">التدريس الحضوري</h5>
+                        <p class="card-text">تدريس حضوري بالمنزل بجودة عالية.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 text-center border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <i class="fas fa-certificate fa-3x mb-3" style="color: #6f42c1;"></i>
+                        <h5 class="card-title">الجودة</h5>
+                        <p class="card-text">معلمين حاصلين على الشهادات العلمية.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section 2: Testimonials -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-4">آراء العملاء</h2>
+        <p class="text-center mb-5">استمع إلى تجارب الطلاب والأهل مع خدماتنا.</p>
+        <div class="owl-carousel owl-theme">
+            <div class="item">
+                <div class="card h-100 text-center border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <i class="fas fa-quote-left fa-3x mb-3" style="color: #6c757d;"></i>
+                        <p class="card-text">التجربة كانت رائعة! المعلمون متفانون وشرحوا المواد بطريقة بسيطة.</p>
+                        <div class="rating mt-2">
+                            <i class="fas fa-star" style="color: #ffd700;"></i>
+                            <i class="fas fa-star" style="color: #ffd700;"></i>
+                            <i class="fas fa-star" style="color: #ffd700;"></i>
+                            <i class="fas fa-star" style="color: #ffd700;"></i>
+                            <i class="fas fa-star" style="color: #ffd700;"></i>
+                        </div>
+                        <div class="mt-3">
+                            <i class="fas fa-user fa-2x" style="color: #6c757d;"></i>
+                            <span class="ms-2">أحمد محمد</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <div class="card h-100 text-center border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <i class="fas fa-quote-left fa-3x mb-3" style="color: #6c757d;"></i>
+                        <p class="card-text">الدعم المستمر ساعدني كثيرًا في تحسين درجاتي.</p>
+                        <div class="rating mt-2">
+                            <i class="fas fa-star" style="color: #ffd700;"></i>
+                            <i class="fas fa-star" style="color: #ffd700;"></i>
+                            <i class="fas fa-star" style="color: #ffd700;"></i>
+                            <i class="fas fa-star" style="color: #ffd700;"></i>
+                            <i class="fas fa-star" style="color: #ffd700;"></i>
+                        </div>
+                        <div class="mt-3">
+                            <i class="fas fa-user fa-2x" style="color: #6c757d;"></i>
+                            <span class="ms-2">فاطمة علي</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <div class="card h-100 text-center border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <i class="fas fa-quote-left fa-3x mb-3" style="color: #6c757d;"></i>
+                        <p class="card-text">مرونة المواعيد جعلت التعلم مريحًا جدًا.</p>
+                        <div class="rating mt-2">
+                            <i class="fas fa-star" style="color: #ffd700;"></i>
+                            <i class="fas fa-star" style="color: #ffd700;"></i>
+                            <i class="fas fa-star" style="color: #ffd700;"></i>
+                            <i class="fas fa-star" style="color: #ffd700;"></i>
+                            <i class="far fa-star" style="color: #ffd700;"></i>
+                        </div>
+                        <div class="mt-3">
+                            <i class="fas fa-user fa-2x" style="color: #6c757d;"></i>
+                            <span class="ms-2">خالد سعيد</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <div class="card h-100 text-center border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <i class="fas fa-quote-left fa-3x mb-3" style="color: #6c757d;"></i>
+                        <p class="card-text">الجودة عالية ونتائج سريعة في التحسن.</p>
+                        <div class="rating mt-2">
+                            <i class="fas fa-star" style="color: #ffd700;"></i>
+                            <i class="fas fa-star" style="color: #ffd700;"></i>
+                            <i class="fas fa-star" style="color: #ffd700;"></i>
+                            <i class="fas fa-star" style="color: #ffd700;"></i>
+                            <i class="fas fa-star" style="color: #ffd700;"></i>
+                        </div>
+                        <div class="mt-3">
+                            <i class="fas fa-user fa-2x" style="color: #6c757d;"></i>
+                            <span class="ms-2">ليلى حسن</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <div class="card h-100 text-center border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <i class="fas fa-quote-left fa-3x mb-3" style="color: #6c757d;"></i>
+                        <p class="card-text">المعلمون محترفون ومساعدتهم في الواجبات ممتازة.</p>
+                        <div class="rating mt-2">
+                            <i class="fas fa-star" style="color: #ffd700;"></i>
+                            <i class="fas fa-star" style="color: #ffd700;"></i>
+                            <i class="fas fa-star" style="color: #ffd700;"></i>
+                            <i class="fas fa-star" style="color: #ffd700;"></i>
+                            <i class="far fa-star" style="color: #ffd700;"></i>
+                        </div>
+                        <div class="mt-3">
+                            <i class="fas fa-user fa-2x" style="color: #6c757d;"></i>
+                            <span class="ms-2">يوسف عبدالله</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <div class="card h-100 text-center border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <i class="fas fa-quote-left fa-3x mb-3" style="color: #6c757d;"></i>
+                        <p class="card-text">التدريس الحضوري كان تجربة فريدة ومفيدة.</p>
+                        <div class="rating mt-2">
+                            <i class="fas fa-star" style="color: #ffd700;"></i>
+                            <i class="fas fa-star" style="color: #ffd700;"></i>
+                            <i class="fas fa-star" style="color: #ffd700;"></i>
+                            <i class="fas fa-star" style="color: #ffd700;"></i>
+                            <i class="fas fa-star" style="color: #ffd700;"></i>
+                        </div>
+                        <div class="mt-3">
+                            <i class="fas fa-user fa-2x" style="color: #6c757d;"></i>
+                            <span class="ms-2">سارة محمود</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <div class="card h-100 text-center border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <i class="fas fa-quote-left fa-3x mb-3" style="color: #6c757d;"></i>
+                        <p class="card-text">الإشراف المستمر يعطي شعورًا بالأمان.</p>
+                        <div class="rating mt-2">
+                            <i class="fas fa-star" style="color: #ffd700;"></i>
+                            <i class="fas fa-star" style="color: #ffd700;"></i>
+                            <i class="fas fa-star" style="color: #ffd700;"></i>
+                            <i class="fas fa-star" style="color: #ffd700;"></i>
+                            <i class="far fa-star" style="color: #ffd700;"></i>
+                        </div>
+                        <div class="mt-3">
+                            <i class="fas fa-user fa-2x" style="color: #6c757d;"></i>
+                            <span class="ms-2">نورا عبدالرحمن</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <div class="card h-100 text-center border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <i class="fas fa-quote-left fa-3x mb-3" style="color: #6c757d;"></i>
+                        <p class="card-text">الأسعار مناسبة جدًا مقارنة بالجودة.</p>
+                        <div class="rating mt-2">
+                            <i class="fas fa-star" style="color: #ffd700;"></i>
+                            <i class="fas fa-star" style="color: #ffd700;"></i>
+                            <i class="fas fa-star" style="color: #ffd700;"></i>
+                            <i class="fas fa-star" style="color: #ffd700;"></i>
+                            <i class="fas fa-star" style="color: #ffd700;"></i>
+                        </div>
+                        <div class="mt-3">
+                            <i class="fas fa-user fa-2x" style="color: #6c757d;"></i>
+                            <span class="ms-2">عبدالرحمن علي</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <div class="card h-100 text-center border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <i class="fas fa-quote-left fa-3x mb-3" style="color: #6c757d;"></i>
+                        <p class="card-text">التدريب على الاختبارات ساعدني كثيرًا.</p>
+                        <div class="rating mt-2">
+                            <i class="fas fa-star" style="color: #ffd700;"></i>
+                            <i class="fas fa-star" style="color: #ffd700;"></i>
+                            <i class="fas fa-star" style="color: #ffd700;"></i>
+                            <i class="fas fa-star" style="color: #ffd700;"></i>
+                            <i class="far fa-star" style="color: #ffd700;"></i>
+                        </div>
+                        <div class="mt-3">
+                            <i class="fas fa-user fa-2x" style="color: #6c757d;"></i>
+                            <span class="ms-2">هدى إبراهيم</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <div class="card h-100 text-center border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <i class="fas fa-quote-left fa-3x mb-3" style="color: #6c757d;"></i>
+                        <p class="card-text">خدمة ممتازة وموظفين ودودين.</p>
+                        <div class="rating mt-2">
+                            <i class="fas fa-star" style="color: #ffd700;"></i>
+                            <i class="fas fa-star" style="color: #ffd700;"></i>
+                            <i class="fas fa-star" style="color: #ffd700;"></i>
+                            <i class="fas fa-star" style="color: #ffd700;"></i>
+                            <i class="fas fa-star" style="color: #ffd700;"></i>
+                        </div>
+                        <div class="mt-3">
+                            <i class="fas fa-user fa-2x" style="color: #6c757d;"></i>
+                            <span class="ms-2">محمد خالد</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- إضافة Owl Carousel JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+    <!-- إضافة Font Awesome للأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script>
+        $(document).ready(function () {
+            $('#stagesTabs .nav-link').on('shown.bs.tab', function (e) {
+                var stageId = $(e.target).data('stage-id');
+                var rowId = '#subjectsRow-' + stageId;
+                $(rowId).empty();
+                console.log('Loading subjects for stageId:', stageId);
+                $.ajax({
+                    url: '/Home/GetSubjects?stageId=' + stageId,
+                    method: 'GET',
+                    success: function (data) {
+                        console.log('AJAX Success. Data received:', data);
+                        if (data.error) {
+                            $(rowId).append('<p class="text-danger text-center">' + data.error + '</p>');
+                        } else if (data.length === 0) {
+                            $(rowId).append('<p class="text-danger text-center">لا توجد مواد متاحة لهذه المرحلة.</p>');
+                        } else {
+                            $.each(data, function (i, item) {
+                                console.log('Creating card for:', item.name);
+                                var stageName = $('#stage-' + stageId + '-tab').text();
+                                var cardHtml = '<div class="col-md-4 mb-4">' +
+                                   '<div class="card h-100" style="direction: rtl; background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%); border: 2px solid #cc5910; box-shadow: 0 4px 8px rgba(204, 89, 16, 0.2);">' +
+                                     '<div class="card-header text-center" style="background-color: #cc5910; color: #ffffff; font-size: 1.5rem; font-weight: bold; padding: 10px;">' +
+                                     '<h5>' + item.name + '</h5>' +
+                                      '</div>' +
+                                        '<p style="font-size: 1.2rem; color: #499876; font-weight: bold; text-align: center; margin-top: 5px; margin-bottom: 5px ">حدد معلم أو معلمة </p>' +
+                                        '<div class="card-body" style="padding: 10px; text-align: center color: #333333;">' +
+                                            '<div class="form-check form-check-inline" style="margin: 2px;">' +
+                                                '<input class="form-check-input" type="checkbox" id="male-' + item.id + '" name="gender-' + item.id + '" value="Male" style="margin-left: 5px;">' +
+                                                '<label class="form-check-label" for="male-' + item.id + '" style="font-size: 1.1rem; color: #cc5910;">معلم</label>' +
+                                            '</div>' +
+                                            '<div class="form-check form-check-inline" style="margin: 2px;">' +
+                                                '<input class="form-check-input" type="checkbox" id="female-' + item.id + '" name="gender-' + item.id + '" value="Female" style="margin-left: 5px;">' +
+                                                '<label class="form-check-label" for="female-' + item.id + '" style="font-size: 1.1rem; color: #cc5910;">معلمة</label>' +
+                                            '</div>' +
+                                            '<ul class="list-group mt-3" style="background-color: #f0f4f8; border-radius: 5px; padding-right: 0;">' +
+                                                '<li class="list-group-item" style="color: #692900; font-size: 1rem;"><i class="fas fa-school"></i> متابعة الدروس</li>' +
+                                                '<li class="list-group-item" style="color: #692900; font-size: 1rem;"><i class="fas fa-chalkboard-teacher"></i> شرح وتعليم شامل</li>' +
+                                                '<li class="list-group-item" style="color: #692900; font-size: 1rem;"><i class="fas fa-book"></i> المساعدة في حل الواجبات</li>' +
+                                                '<li class="list-group-item" style="color: #692900; font-size: 1rem;"><i class="fas fa-pen"></i> التدريب علي الاختبارات</li>' +
+                                                '<li class="list-group-item" style="color: #692900; font-size: 1rem;"><i class="fas fa-users"></i> حصص تفاعلية</li>' +
+                                            '</ul>' +
+                                            '<div class="mt-3">' +
+                                                '<input type="text" class="form-control mb-2 phone-input" id="phone-' + item.id + '" placeholder="رقم الطالب/ولي الأمر" required style="border-color: #cc5910; color: #333333; font-size: 1rem;" maxlength="10" pattern="[0-9]*" oninput="this.value = this.value.replace(/[^0-9]/g, \'\'); if(this.value.length > 10) this.value = this.value.slice(0, 10);">' +                                            '<select class="form-control mb-2" id="city-' + item.id + '" required style="border-color: #cc5910; color: #333333; font-size: 1rem;">' +
+                                                '<option value="">اختر المدينة</option>' +
+                                            '</select>' +
+                                            '<select class="form-control" id="neighborhood-' + item.id + '" required style="border-color: #cc5910; color: #333333; font-size: 1rem;">' +
+                                                '<option value="">اختر الحي</option>' +
+                                            '</select>' +
+                                        '</div>' +
+                                    '</div>' +
+                                    '<div class="card-footer text-center"  padding: 10px;">' +
+                                        '<button class="btn btn-primary send-whatsapp" data-subject="' + item.name + '" data-stage="' + stageName + '" data-id="' + item.id + '" style="background-color: #499876; border: none; padding: 8px 20px; font-size: 1.1rem; font-weight: bold; color: #ffffff;"><i class="fa-brands fa-whatsapp"> </i> إرسال إلى واتساب</button>' +
+                                    '</div>' +
+                                  '</div>' +
+                                '</div>';
+                                $(rowId).append(cardHtml);
+
+                                // تحميل المدن
+                                $.get('/Home/GetCities', function (cities) {
+                                    var citySelect = $('#city-' + item.id);
+                                    citySelect.empty().append('<option value="">اختر المدينة</option>');
+                                    $.each(cities, function (i, city) {
+                                        citySelect.append('<option value="' + city.id + '">' + city.name + '</option>');
+                                    });
+
+                                    // تحميل الأحياء عند اختيار المدينة
+                                    citySelect.on('change', function () {
+                                        var neighborhoodSelect = $('#neighborhood-' + item.id);
+                                        neighborhoodSelect.empty().append('<option value="">اختر الحي</option>');
+                                        if (citySelect.val()) {
+                                            $.get('/Home/GetNeighborhoods?cityId=' + citySelect.val(), function (neighborhoods) {
+                                                $.each(neighborhoods, function (i, neighborhood) {
+                                                    neighborhoodSelect.append('<option value="' + neighborhood.id + '">' + neighborhood.name + '</option>');
+                                                });
+                                            });
+                                        }
+                                    });
+                                });
+                            });
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        console.error('AJAX Error:', status, error);
+                        $(rowId).append('<p class="text-danger text-center">خطأ في تحميل المواد: ' + error + '</p>');
+                    }
+                });
+            });
+
+
+                // معالجة زر الإرسال إلى واتساب
+        $(document).on('click', '.send-whatsapp', function () {
+            var id = $(this).data('id');
+            var subject = $(this).data('subject');
+            var stage = $(this).data('stage');
+            var phone = $('#phone-' + id).val();
+            var cityId = $('#city-' + id).val();
+            var neighborhoodId = $('#neighborhood-' + id).val();
+            var gender = [];
+            if ($('#male-' + id).is(':checked')) gender.push('Male');
+            if ($('#female-' + id).is(':checked')) gender.push('Female');
+            var genderStr = gender.length > 0 ? gender.join(', ') : null;
+
+            console.log('Phone:', phone, 'Type:', typeof phone);
+            console.log('CityId:', cityId, 'Type:', typeof cityId);
+            console.log('NeighborhoodId:', neighborhoodId, 'Type:', typeof neighborhoodId);
+
+            // التحقق من صحة الحقول
+            var phoneValid = phone && /^\+?05\d{8}$/.test(phone.replace(/[\s-]/g, '')) && phone.replace(/[^\d]/g, '').length === 10;
+            var cityIdValid = cityId && cityId !== '';
+            var neighborhoodIdValid = neighborhoodId && neighborhoodId !== '';
+            var genderValid = gender.length > 0;
+
+            console.log('Phone Valid:', phoneValid, 'CityId Valid:', cityIdValid, 'NeighborhoodId Valid:', neighborhoodIdValid, 'Gender Valid:', genderValid);
+
+            // إشعار بالأخطاء
+            var errorMessages = [];
+            if (!phoneValid) errorMessages.push('رقم الهاتف يجب أن يتكون من 10 أرقام ويبدأ بـ 05.');
+            if (!cityIdValid) errorMessages.push('يرجى اختيار المدينة.');
+            if (!neighborhoodIdValid) errorMessages.push('يرجى اختيار الحي.');
+            if (!genderValid) errorMessages.push('يرجى اختيار معلم أو معلمة.');
+
+            if (errorMessages.length > 0) {
+                showErrorNotification(errorMessages.join('\n'));
+                return;
+            }
+
+            // حفظ الطلب أولاً
+            $.ajax({
+                url: '/Home/SaveRequest',
+                method: 'POST',
+                data: JSON.stringify({
+                    PhoneNumber: phone,
+                    CityId: parseInt(cityId) || 0,
+                    NeighborhoodId: parseInt(neighborhoodId) || 0,
+                    SelectedSubject: subject,
+                    SelectedStage: stage,
+                    GenderPreference: genderStr
+                }),
+                contentType: 'application/json',
+                success: function (response) {
+                    console.log('Save Response:', response);
+                    if (response.success) {
+                        var requestId = response.requestId;
+                        var city = $('#city-' + id + ' option:selected').text();
+                        var neighborhood = $('#neighborhood-' + id + ' option:selected').text();
+                        var genderStrDisplay = gender.length > 0 ?
+                            (gender.includes('Male') && gender.includes('Female') ? 'معلم ومعلمة' :
+                             gender.includes('Male') ? 'معلم' : 'معلمة') : 'غير محدد';
+
+                        var message = `رقم الطلب: ${requestId}\n` +
+                                      `المدينة: ${city}\n` +
+                                      `الحي: ${neighborhood}\n` +
+                                      `المادة: ${subject}\n` +
+                                      `المرحلة: ${stage}\n` +
+                                      `الجنس: ${genderStrDisplay}\n` +
+                                      `رقم الجوال: ${phone}`;
+                        var encodedMessage = encodeURIComponent(message);
+                        var whatsappNumber = $('#whatsappNumber').val();
+                        if (!whatsappNumber || !whatsappNumber.startsWith('+')) {
+                            console.error('Invalid WhatsApp number:', whatsappNumber);
+                            showErrorNotification('رقم الواتساب غير صحيح. يرجى التواصل مع الإدارة.');
+                            return;
+                        }
+
+                        var whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+                        console.log('WhatsApp URL:', whatsappUrl);
+                        try {
+                            window.open(whatsappUrl, '_blank');
+                        } catch (e) {
+                            console.error('Error opening WhatsApp:', e);
+                            showErrorNotification('تعذر فتح واتساب. حاول مرة أخرى أو تحقق من اتصالك بالإنترنت.');
+                        }
+                    } else {
+                        showErrorNotification(response.message);
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.error('Save Error:', status, error);
+                    showErrorNotification('حدث خطأ أثناء حفظ الطلب.');
+                }
+            });
+        });
+
+        // دالة لعرض الإشعارات
+        function showErrorNotification(message) {
+            $('<div class="notification error" style="position: fixed; top: 20px; right: 20px; background-color: #ff4444; color: white; padding: 10px 20px; border-radius: 5px; z-index: 1000;">' + message + '</div>')
+                .appendTo('body')
+                .delay(3000)
+                .fadeOut(500, function () { $(this).remove(); });
+        }
+
+            // فتح التبويب الأول افتراضيًا
+            $('#stagesTabs .nav-link:first').tab('show');
+
+            // تهيئة Owl Carousel
+            $('.owl-carousel').owlCarousel({
+                loop: false,
+                margin: 20,
+                nav: true,
+                responsive: {
+                    0: {
+                        items: 1
+                    },
+                    768: {
+                        items: 2
+                    },
+                    992: {
+                        items: 3
+                    }
+                }
+            });
+        });
+    </script>
+}

@@ -1,0 +1,376 @@
+﻿@* @page
+@model RegisterModel
+@{
+    ViewData["Title"] = "تسجيل حساب جديد";
+}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow-lg border-0 rounded-3">
+                <div class="card-header  text-center rounded-top-3" style="color: #cc5910;">
+                    <h2 class="mb-0 py-3">
+                        <i class="fas fa-user-plus me-2"></i>
+                        إنشاء حساب جديد
+                    </h2>
+                </div>
+                <div class="card-body p-4">
+                    <form method="post">
+                        <hr class="my-4" />
+
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label asp-for="Input.UserName" class="form-label fw-semibold"></label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light">
+                                        <i class="fas fa-user text-primary"></i>
+                                    </span>
+                                    <input asp-for="Input.UserName" class="form-control" placeholder="اسم المستخدم" />
+                                </div>
+                                <span asp-validation-for="Input.UserName" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Input.Email" class="form-label fw-semibold"></label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light">
+                                        <i class="fas fa-envelope text-primary"></i>
+                                    </span>
+                                    <input asp-for="Input.Email" type="email" class="form-control" placeholder="البريد الإلكتروني" />
+                                </div>
+                                <span asp-validation-for="Input.Email" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mt-2">
+                            <div class="col-md-6">
+                                <label asp-for="Input.PhoneNumber" class="form-label fw-semibold"></label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light">
+                                        <i class="fas fa-phone text-primary"></i>
+                                    </span>
+                                    <input asp-for="Input.PhoneNumber" class="form-control" placeholder="05xxxxxxxx" maxlength="10" />
+                                </div>
+                                <span asp-validation-for="Input.PhoneNumber" class="text-danger small"></span>
+                                <small class="form-text text-muted">رقم الجوال يجب أن يبدأ بـ 05 ويتكون من 10 أرقام</small>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Input.SelectedRole" class="form-label fw-semibold"></label>
+                                <select asp-for="Input.SelectedRole" class="form-select">
+                                    <option value="">اختر الدور</option>
+                                    @foreach (var role in (SelectList)ViewData["AvailableRoles"])
+                                    {
+                                        <option value="@role.Value">@role.Text</option>
+                                    }
+                                </select>
+                                <span asp-validation-for="Input.SelectedRole" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mt-3">
+                            <div class="col-md-6">
+                                <label asp-for="Input.Password" class="form-label fw-semibold"></label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light">
+                                        <i class="fas fa-lock text-primary"></i>
+                                    </span>
+                                    <input asp-for="Input.Password" class="form-control" placeholder="كلمة المرور (6 أحرف على الأقل)" />
+                                </div>
+                                <span asp-validation-for="Input.Password" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Input.ConfirmPassword" class="form-label fw-semibold"></label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light">
+                                        <i class="fas fa-lock-open text-primary"></i>
+                                    </span>
+                                    <input asp-for="Input.ConfirmPassword" class="form-control" placeholder="تأكيد كلمة المرور" />
+                                </div>
+                                <span asp-validation-for="Input.ConfirmPassword" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2 mt-4">
+                            <button type="submit" class="btn btn-primary btn-lg py-2">
+                                <i class="fas fa-user-plus me-2"></i>
+                                إنشاء الحساب
+                            </button>
+                        </div>
+
+                        <hr class="my-4" />
+
+                        <div class="text-center">
+                            <p class="mb-0">
+                                لديك حساب بالفعل؟
+                                <a asp-page="./Login" class="text-primary fw-bold text-decoration-none">سجل الدخول هنا</a>
+                            </p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // تحقق فوري من رقم الجوال
+        document.addEventListener('DOMContentLoaded', function() {
+            const phoneInput = document.getElementById('Input_PhoneNumber');
+            if (phoneInput) {
+                phoneInput.addEventListener('input', function(e) {
+                    let value = e.target.value.replace(/[^0-9]/g, '');
+                    if (value.length > 10) value = value.slice(0, 10);
+
+                    // التأكد من بداية الرقم بـ 05
+                    if (value && !value.startsWith('05') && value.length >= 2) {
+                        value = '05' + value.slice(2);
+                        if (value.length > 10) value = value.slice(0, 10);
+                    }
+
+                    e.target.value = value;
+
+                    // تحديث رسالة الخطأ
+                    const errorSpan = document.querySelector('[data-valmsg-for="Input.PhoneNumber"]');
+                    if (errorSpan) {
+                        if (value.length === 10 && value.startsWith('05')) {
+                            errorSpan.style.display = 'none';
+                            e.target.setCustomValidity('');
+                        } else if (value.length > 0) {
+                            errorSpan.style.display = 'block';
+                            e.target.setCustomValidity('رقم الجوال يجب أن يبدأ بـ 05 ويتكون من 10 أرقام');
+                        } else {
+                            errorSpan.style.display = 'none';
+                            e.target.setCustomValidity('');
+                        }
+                    }
+                });
+            }
+
+            // تحقق من قوة كلمة المرور
+            const passwordInput = document.getElementById('Input_Password');
+            const confirmPasswordInput = document.getElementById('Input_ConfirmPassword');
+            if (passwordInput && confirmPasswordInput) {
+                passwordInput.addEventListener('input', validatePassword);
+                confirmPasswordInput.addEventListener('input', validatePassword);
+
+                function validatePassword() {
+                    const password = passwordInput.value;
+                    const confirmPassword = confirmPasswordInput.value;
+
+                    const passwordError = document.querySelector('[data-valmsg-for="Input.Password"]');
+                    const confirmError = document.querySelector('[data-valmsg-for="Input.ConfirmPassword"]');
+
+                    if (password.length < 6) {
+                        passwordInput.setCustomValidity('كلمة المرور يجب أن تكون 6 أحرف على الأقل');
+                    } else {
+                        passwordInput.setCustomValidity('');
+                    }
+
+                    if (confirmPassword !== password) {
+                        confirmPasswordInput.setCustomValidity('كلمة المرور لا تتطابق');
+                    } else if (confirmPassword.length > 0) {
+                        confirmPasswordInput.setCustomValidity('');
+                    }
+
+                    if (passwordError) passwordError.style.display = passwordInput.validationMessage ? 'block' : 'none';
+                    if (confirmError) confirmError.style.display = confirmPasswordInput.validationMessage ? 'block' : 'none';
+                }
+            }
+        });
+    </script>
+} *@
+
+@page
+@model RegisterModel
+@{
+    ViewData["Title"] = "تسجيل حساب جديد";
+}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow-lg border-0 rounded-3">
+                <!-- لوجو المنصة -->
+                <div class="text-center pt-3 pb-2">
+                    <img src="~/images/Logo.jpg" alt="لوجو درب المعرفة" class="img-fluid" style="max-width: 150px; height: auto;" />
+                </div>
+
+                <div class="card-header text-center rounded-top-3" style="color: #cc5910; background: linear-gradient(135deg, #f8f9fa, #ffffff); border-bottom: 2px solid #cc5910;">
+                    <h2 class="mb-0 py-3">
+                        <i class="fas fa-user-plus me-2"></i>
+                        إنشاء حساب جديد
+                    </h2>
+                </div>
+                <div class="card-body p-4">
+                    <form method="post">
+                        <hr class="my-4" />
+
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label asp-for="Input.UserName" class="form-label fw-semibold"></label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light">
+                                        <i class="fas fa-user text-primary"></i>
+                                    </span>
+                                    <input asp-for="Input.UserName" class="form-control" placeholder="اسم المستخدم" />
+                                </div>
+                                <span asp-validation-for="Input.UserName" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Input.Email" class="form-label fw-semibold"></label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light">
+                                        <i class="fas fa-envelope text-primary"></i>
+                                    </span>
+                                    <input asp-for="Input.Email" type="email" class="form-control" placeholder="البريد الإلكتروني" />
+                                </div>
+                                <span asp-validation-for="Input.Email" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mt-2">
+                            <div class="col-md-6">
+                                <label asp-for="Input.PhoneNumber" class="form-label fw-semibold"></label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light">
+                                        <i class="fas fa-phone text-primary"></i>
+                                    </span>
+                                    <input asp-for="Input.PhoneNumber" class="form-control" placeholder="05xxxxxxxx" maxlength="10" />
+                                </div>
+                                <span asp-validation-for="Input.PhoneNumber" class="text-danger small"></span>
+                                <small class="form-text text-muted">رقم الجوال يجب أن يبدأ بـ 05 ويتكون من 10 أرقام</small>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Input.SelectedRole" class="form-label fw-semibold"></label>
+                                <select asp-for="Input.SelectedRole" class="form-select">
+                                    <option value="">اختر الدور</option>
+                                    @foreach (var role in (SelectList)ViewData["AvailableRoles"])
+                                    {
+                                        <option value="@role.Value">@role.Text</option>
+                                    }
+                                </select>
+                                <span asp-validation-for="Input.SelectedRole" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mt-3">
+                            <div class="col-md-6">
+                                <label asp-for="Input.Password" class="form-label fw-semibold"></label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light">
+                                        <i class="fas fa-lock text-primary"></i>
+                                    </span>
+                                    <input asp-for="Input.Password" class="form-control" placeholder="كلمة المرور (6 أحرف على الأقل)" />
+                                </div>
+                                <span asp-validation-for="Input.Password" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Input.ConfirmPassword" class="form-label fw-semibold"></label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light">
+                                        <i class="fas fa-lock-open text-primary"></i>
+                                    </span>
+                                    <input asp-for="Input.ConfirmPassword" class="form-control" placeholder="تأكيد كلمة المرور" />
+                                </div>
+                                <span asp-validation-for="Input.ConfirmPassword" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2 mt-4">
+                            <button type="submit" class="btn btn-primary btn-lg py-2">
+                                <i class="fas fa-user-plus me-2"></i>
+                                إنشاء الحساب
+                            </button>
+                        </div>
+
+                        <hr class="my-4" />
+
+                        <div class="text-center">
+                            <p class="mb-0">
+                                لديك حساب بالفعل؟
+                                <a asp-page="./Login" class="text-primary fw-bold text-decoration-none">سجل الدخول هنا</a>
+                            </p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const phoneInput = document.getElementById('Input_PhoneNumber');
+            if (phoneInput) {
+                phoneInput.addEventListener('input', function(e) {
+                    let value = e.target.value.replace(/[^0-9]/g, '');
+                    if (value.length > 10) value = value.slice(0, 10);
+
+                    if (value && !value.startsWith('05') && value.length >= 2) {
+                        value = '05' + value.slice(2);
+                        if (value.length > 10) value = value.slice(0, 10);
+                    }
+
+                    e.target.value = value;
+
+                    const errorSpan = document.querySelector('[data-valmsg-for="Input.PhoneNumber"]');
+                    if (errorSpan) {
+                        if (value.length === 10 && value.startsWith('05')) {
+                            errorSpan.style.display = 'none';
+                            e.target.setCustomValidity('');
+                        } else if (value.length > 0) {
+                            errorSpan.style.display = 'block';
+                            e.target.setCustomValidity('رقم الجوال يجب أن يبدأ بـ 05 ويتكون من 10 أرقام');
+                        } else {
+                            errorSpan.style.display = 'none';
+                            e.target.setCustomValidity('');
+                        }
+                    }
+                });
+            }
+
+            const passwordInput = document.getElementById('Input_Password');
+            const confirmPasswordInput = document.getElementById('Input_ConfirmPassword');
+            if (passwordInput && confirmPasswordInput) {
+                passwordInput.addEventListener('input', validatePassword);
+                confirmPasswordInput.addEventListener('input', validatePassword);
+
+                function validatePassword() {
+                    const password = passwordInput.value;
+                    const confirmPassword = confirmPasswordInput.value;
+
+                    const passwordError = document.querySelector('[data-valmsg-for="Input.Password"]');
+                    const confirmError = document.querySelector('[data-valmsg-for="Input.ConfirmPassword"]');
+
+                    if (password.length < 6) {
+                        passwordInput.setCustomValidity('كلمة المرور يجب أن تكون 6 أحرف على الأقل');
+                    } else {
+                        passwordInput.setCustomValidity('');
+                    }
+
+                    if (confirmPassword !== password) {
+                        confirmPasswordInput.setCustomValidity('كلمة المرور لا تتطابق');
+                    } else if (confirmPassword.length > 0) {
+                        confirmPasswordInput.setCustomValidity('');
+                    }
+
+                    if (passwordError) passwordError.style.display = passwordInput.validationMessage ? 'block' : 'none';
+                    if (confirmError) confirmError.style.display = confirmPasswordInput.validationMessage ? 'block' : 'none';
+                }
+            }
+        });
+    </script>
+}

@@ -1,0 +1,232 @@
+﻿@model object
+@{
+    ViewData["Title"] = "إدارة المدن والأحياء";
+}
+
+<h1 class="text-center mb-4">إدارة المدن والأحياء</h1>
+
+<!-- حقل البحث -->
+<div class="mb-4">
+    <input type="text" id="searchTerm" class="form-control mb-2" placeholder="ابحث باسم المدينة أو الحي" style="max-width: 300px;">
+    <button id="searchBtn" class="btn btn-primary">بحث</button>
+</div>
+
+<!-- إضافة مدينة -->
+<div class="mb-4">
+    <h4>إضافة مدينة</h4>
+    <input type="text" id="cityName" class="form-control mb-2" placeholder="اسم المدينة">
+    <button id="addCityBtn" class="btn btn-success">إضافة مدينة</button>
+</div>
+
+<!-- إضافة حي -->
+<div class="mb-4">
+    <h4>إضافة حي</h4>
+    <input type="text" id="neighborhoodName" class="form-control mb-2" placeholder="اسم الحي">
+    <select id="cityId" class="form-control mb-2">
+        <option value="">اختر مدينة</option>
+        @foreach (var city in ViewBag.Cities)
+        {
+            <option value="@city.Id">@city.Name</option>
+        }
+    </select>
+    <button id="addNeighborhoodBtn" class="btn btn-success">إضافة حي</button>
+</div>
+
+<!-- بطاقات المدن والأحياء -->
+<div class="row">
+    @{
+        // إنشاء قاموس لتجميع الأحياء حسب المدن
+        var neighborhoodDict = new Dictionary<int, List<Neighborhood>>();
+        foreach (var neighborhood in ViewBag.Neighborhoods)
+        {
+            if (!neighborhoodDict.ContainsKey(neighborhood.CityId))
+            {
+                neighborhoodDict[neighborhood.CityId] = new List<Neighborhood>();
+            }
+            neighborhoodDict[neighborhood.CityId].Add(neighborhood);
+        }
+    }
+    @foreach (var city in ViewBag.Cities)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">@city.Name</h5>
+                    <ul class="list-group list-group-flush">
+                        @if (neighborhoodDict.ContainsKey(city.Id))
+                        {
+                            foreach (var neighborhood in neighborhoodDict[city.Id])
+                            {
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    @neighborhood.Name
+                                    <div>
+                                        <button class="btn btn-warning btn-sm edit-neighborhood" data-id="@neighborhood.Id" data-name="@neighborhood.Name" data-city-id="@city.Id">تعديل</button>
+                                        <button class="btn btn-danger btn-sm delete-neighborhood" data-id="@neighborhood.Id">حذف</button>
+                                    </div>
+                                </li>
+                            }
+                        }
+                    </ul>
+                    <div class="mt-3">
+                        <button class="btn btn-warning edit-city" data-id="@city.Id" data-name="@city.Name">تعديل</button>
+                        <button class="btn btn-danger delete-city" data-id="@city.Id">حذف</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<!-- Modal للتعديل -->
+<div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="editModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editModalLabel">تعديل</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <input type="text" id="editName" class="form-control mb-2" placeholder="اسم جديد">
+                <input type="hidden" id="editId">
+                <input type="hidden" id="editType"> <!-- لتحديد ما إذا كان مدينة أو حي -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                <button type="button" id="saveEditBtn" class="btn btn-primary">حفظ</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('#searchBtn').click(function () {
+                var searchTerm = $('#searchTerm').val().trim();
+                window.location.href = '/Admin/CitiesAndNeighborhoods?searchTerm=' + encodeURIComponent(searchTerm);
+            });
+
+            $('#addCityBtn').click(function () {
+                var name = $('#cityName').val().trim();
+                if (name) {
+                    $.ajax({
+                        url: '/Admin/CitiesAndNeighborhoods/AddCity',
+                        method: 'POST',
+                        data: { name: name },
+                        success: function (response) {
+                            alert(response.message);
+                            if (response.success) location.reload();
+                        },
+                        error: function () {
+                            alert('حدث خطأ أثناء الإضافة.');
+                        }
+                    });
+                }
+            });
+
+            $('#addNeighborhoodBtn').click(function () {
+                var name = $('#neighborhoodName').val().trim();
+                var cityId = $('#cityId').val();
+                if (name && cityId) {
+                    $.ajax({
+                        url: '/Admin/CitiesAndNeighborhoods/AddNeighborhood',
+                        method: 'POST',
+                        data: { name: name, cityId: cityId },
+                        success: function (response) {
+                            alert(response.message);
+                            if (response.success) location.reload();
+                        },
+                        error: function () {
+                            alert('حدث خطأ أثناء الإضافة.');
+                        }
+                    });
+                }
+            });
+
+            $('.delete-city').click(function () {
+                var id = $(this).data('id');
+                if (confirm('هل أنت متأكد من حذف هذه المدينة؟')) {
+                    $.ajax({
+                        url: '/Admin/CitiesAndNeighborhoods/DeleteCity',
+                        method: 'POST',
+                        data: { id: id },
+                        success: function (response) {
+                            alert(response.message);
+                            if (response.success) location.reload();
+                        },
+                        error: function () {
+                            alert('حدث خطأ أثناء الحذف.');
+                        }
+                    });
+                }
+            });
+
+            $('.delete-neighborhood').click(function () {
+                var id = $(this).data('id');
+                if (confirm('هل أنت متأكد من حذف هذا الحي؟')) {
+                    $.ajax({
+                        url: '/Admin/CitiesAndNeighborhoods/DeleteNeighborhood',
+                        method: 'POST',
+                        data: { id: id },
+                        success: function (response) {
+                            alert(response.message);
+                            if (response.success) location.reload();
+                        },
+                        error: function () {
+                            alert('حدث خطأ أثناء الحذف.');
+                        }
+                    });
+                }
+            });
+
+            $('.edit-city').click(function () {
+                var id = $(this).data('id');
+                var name = $(this).data('name');
+                $('#editId').val(id);
+                $('#editName').val(name);
+                $('#editType').val('city');
+                $('#editModalLabel').text('تعديل المدينة');
+                $('#editModal').modal('show');
+            });
+
+            $('.edit-neighborhood').click(function () {
+                var id = $(this).data('id');
+                var name = $(this).data('name');
+                $('#editId').val(id);
+                $('#editName').val(name);
+                $('#editType').val('neighborhood');
+                $('#editModalLabel').text('تعديل الحي');
+                $('#editModal').modal('show');
+            });
+
+            $('#saveEditBtn').click(function () {
+                var id = $('#editId').val();
+                var name = $('#editName').val().trim();
+                if (!name) {
+                    alert('الاسم مطلوب.');
+                    return;
+                }
+
+                var url = $('#editType').val() === 'city' ?
+                    '/Admin/CitiesAndNeighborhoods/UpdateCity' :
+                    '/Admin/CitiesAndNeighborhoods/UpdateNeighborhood';
+
+                $.ajax({
+                    url: url,
+                    method: 'POST',
+                    data: { id: id, name: name },
+                    success: function (response) {
+                        alert(response.message);
+                        if (response.success) location.reload();
+                    },
+                    error: function () {
+                        alert('حدث خطأ أثناء التعديل.');
+                    }
+                });
+                $('#editModal').modal('hide');
+            });
+        });
+    </script>
+}

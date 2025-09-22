@@ -1,0 +1,179 @@
+﻿@model object
+@{
+    ViewData["Title"] = "إدارة الخدمات";
+}
+
+<h1 class="text-center mb-4">إدارة الخدمات</h1>
+
+<!-- إضافة خدمة -->
+<div class="mb-4">
+    <h4>إضافة خدمة</h4>
+    <input type="text" id="serviceName" class="form-control mb-2" placeholder="اسم الخدمة">
+    <select id="subjectId" class="form-control mb-2">
+        <option value="">اختر مادة (اختياري)</option>
+        @foreach (var subject in ViewBag.Subjects)
+        {
+            <option value="@subject.Id">@subject.Name</option>
+        }
+    </select>
+    <select id="stageId" class="form-control mb-2">
+        <option value="">اختر مرحلة (اختياري)</option>
+        @foreach (var stage in ViewBag.Stages)
+        {
+            <option value="@stage.Id">@stage.Name</option>
+        }
+    </select>
+    <div class="form-check mb-2">
+        <input type="checkbox" id="isDefault" class="form-check-input">
+        <label for="isDefault" class="form-check-label">افتراضي</label>
+    </div>
+    <button id="addServiceBtn" class="btn btn-success">إضافة خدمة</button>
+</div>
+
+<!-- جدول الخدمات -->
+<table class="table table-bordered" id="servicesTable">
+    <thead>
+        <tr>
+            <th>اسم الخدمة</th>
+            <th>مادة</th>
+            <th>مرحلة</th>
+            <th>افتراضي</th>
+            <th>الإجراءات</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var service in ViewBag.Services)
+        {
+            <tr>
+                <td>@service.Name</td>
+                <td>
+                    @if (service.SubjectId.HasValue)
+                    {
+                        var subjects = (IEnumerable<dynamic>)ViewBag.Subjects;
+                        var subject = subjects.FirstOrDefault((Func<dynamic, bool>)(s => s.Id == service.SubjectId.Value));
+                        @(subject?.Name ?? "غير مرتبط")
+                    }
+                    else
+                    {
+                        @:غير مرتبط
+                    }
+                </td>
+                <td>
+                    @if (service.StageId.HasValue)
+                    {
+                        var stages = (IEnumerable<dynamic>)ViewBag.Stages;
+                        var stage = stages.FirstOrDefault((Func<dynamic, bool>)(st => st.Id == service.StageId.Value));
+                        @(stage?.Name ?? "غير مرتبط")
+                    }
+                    else
+                    {
+                        @:غير مرتبط
+                    }
+                </td>
+                <td>@(service.IsDefault ? "نعم" : "لا")</td>
+                <td>
+                    <button class="btn btn-warning edit-service" data-id="@service.Id" data-name="@service.Name">تعديل</button>
+                    <button class="btn btn-danger delete-service" data-id="@service.Id">حذف</button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<!-- Modal للتعديل -->
+<div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="editModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editModalLabel">تعديل</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="editId">
+                <input type="text" id="editName" class="form-control mb-2" placeholder="اسم جديد">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                <button type="button" id="saveEditBtn" class="btn btn-primary">حفظ</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('#addServiceBtn').click(function () {
+                var name = $('#serviceName').val().trim();
+                var subjectId = $('#subjectId').val() || null;
+                var stageId = $('#stageId').val() || null;
+                var isDefault = $('#isDefault').is(':checked');
+                if (name) {
+                    $.ajax({
+                        url: '/Admin/Services/AddService',
+                        method: 'POST',
+                        data: { name: name, subjectId: subjectId, stageId: stageId, isDefault: isDefault },
+                        success: function (response) {
+                            alert(response.message);
+                            if (response.success) location.reload();
+                        },
+                        error: function () {
+                            alert('حدث خطأ أثناء الإضافة.');
+                        }
+                    });
+                }
+            });
+
+            $('.delete-service').click(function () {
+                var id = $(this).data('id');
+                if (confirm('هل أنت متأكد من حذف هذه الخدمة؟')) {
+                    $.ajax({
+                        url: '/Admin/Services/DeleteService',
+                        method: 'POST',
+                        data: { id: id },
+                        success: function (response) {
+                            alert(response.message);
+                            if (response.success) location.reload();
+                        },
+                        error: function () {
+                            alert('حدث خطأ أثناء الحذف.');
+                        }
+                    });
+                }
+            });
+
+            $('.edit-service').click(function () {
+                var id = $(this).data('id');
+                var name = $(this).data('name');
+                $('#editId').val(id);
+                $('#editName').val(name);
+                $('#editModalLabel').text('تعديل الخدمة');
+                $('#editModal').modal('show');
+            });
+
+            $('#saveEditBtn').click(function () {
+                var id = $('#editId').val();
+                var name = $('#editName').val().trim();
+                if (!name) {
+                    alert('الاسم مطلوب.');
+                    return;
+                }
+
+                $.ajax({
+                    url: '/Admin/Services/UpdateService',
+                    method: 'POST',
+                    data: { id: id, name: name },
+                    success: function (response) {
+                        alert(response.message);
+                        if (response.success) location.reload();
+                    },
+                    error: function () {
+                        alert('حدث خطأ أثناء التعديل.');
+                    }
+                });
+                $('#editModal').modal('hide');
+            });
+        });
+    </script>
+}
